@@ -1,18 +1,15 @@
 {
-	"name": "com.unitycoder.essentials",
-	"displayName":"Essentials",
-	"version": "0.0.1",
-	"unity": "6000.3",
-	"unityRelease": "0f1",
-	"description": "Unity Editor Essentials (6000.3 and later)",
-	"dependencies": {
-	},
-	"author": {
-		"name": "mgear",
-		"url": "https://unitycoder.com",
-		"email": ""
-	},
-	"changelogUrl": "https://github.com/unitycoder/UnityEditorEssentials/commits/main/",
-	"documentationUrl": "https://github.com/unitycoder/UnityEditorEssentials",
-	"licensesUrl": "https://github.com/unitycoder/UnityEditorEssentials/blob/main/LICENSE"
+  "name": "com.unitycoder.essentials",
+  "displayName": "Essentials",
+  "version": "0.0.3",
+  "unity": "6000.3",
+  "unityRelease": "0f1",
+  "description": "Unity Editor Essentials (6000.3 and later)",
+  "author": {
+    "name": "mgear",
+    "url": "https://unitycoder.com"
+  },
+  "changelogUrl": "https://github.com/unitycoder/UnityEditorEssentials/commits/main/",
+  "documentationUrl": "https://github.com/unitycoder/UnityEditorEssentials",
+  "licensesUrl": "https://github.com/unitycoder/UnityEditorEssentials/blob/main/LICENSE"
 }

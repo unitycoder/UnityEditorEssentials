@@ -2,6 +2,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEditor.Toolbars;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace UnityCoder.Essentials.Editor
 {
@@ -90,4 +91,74 @@ namespace UnityCoder.Essentials.Editor
             SceneView.RepaintAll();
         }
     } // SceneViewToggles
+
+    public class UrpButtons
+    {
+        [MainToolbarElement("Essentials/Active URP Renderer", defaultDockPosition = MainToolbarDockPosition.Right)]
+        public static MainToolbarElement ActiveUrpRendererButton()
+        {
+            var icon = EditorGUIUtility.IconContent("d_PreMatCube").image as Texture2D;
+            var content = new MainToolbarContent(icon, "Ping and select the currently active URP renderer asset");
+            return new MainToolbarButton(content, PingActiveUrpRendererAsset);
+        }
+
+        private static void PingActiveUrpRendererAsset()
+        {
+            var pipelineAsset = GraphicsSettings.currentRenderPipeline;
+            if (pipelineAsset == null)
+            {
+                pipelineAsset = QualitySettings.renderPipeline;
+            }
+
+            if (pipelineAsset == null)
+            {
+                Debug.LogWarning("No active render pipeline asset found.");
+                return;
+            }
+
+            var rendererAsset = GetActiveRendererAsset(pipelineAsset);
+            if (rendererAsset == null)
+            {
+                Debug.LogWarning("Active pipeline does not expose a renderer asset.");
+                return;
+            }
+
+            Selection.activeObject = rendererAsset;
+            EditorGUIUtility.PingObject(rendererAsset);
+        }
+
+        private static Object GetActiveRendererAsset(Object pipelineAsset)
+        {
+            var serializedObject = new SerializedObject(pipelineAsset);
+            var rendererDataList = serializedObject.FindProperty("m_RendererDataList");
+            if (rendererDataList == null || !rendererDataList.isArray || rendererDataList.arraySize == 0)
+            {
+                return null;
+            }
+
+            var defaultRendererIndex = 0;
+            var defaultRendererIndexProperty = serializedObject.FindProperty("m_DefaultRendererIndex");
+            if (defaultRendererIndexProperty != null)
+            {
+                defaultRendererIndex = Mathf.Clamp(defaultRendererIndexProperty.intValue, 0, rendererDataList.arraySize - 1);
+            }
+
+            var defaultRenderer = rendererDataList.GetArrayElementAtIndex(defaultRendererIndex).objectReferenceValue;
+            if (defaultRenderer != null)
+            {
+                return defaultRenderer;
+            }
+
+            for (var i = 0; i < rendererDataList.arraySize; i++)
+            {
+                var renderer = rendererDataList.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (renderer != null)
+                {
+                    return renderer;
+                }
+            }
+
+            return null;
+        }
+    } // UrpButtons
 } // namespace
